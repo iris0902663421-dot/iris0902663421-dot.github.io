@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A bilingual personal e-card website for creative technologist Youxuan Li.">
+  <title>李宥萱 | Personal E-Card</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="site-header" data-animate="fade-down">
+    <a class="brand" href="#home" aria-label="李宥萱 home">
+      <span class="brand-mark">YX</span>
+      <span data-i18n="nav.brand">李宥萱</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#about" data-i18n="nav.about">關於</a>
+      <a href="#works" data-i18n="nav.works">事蹟</a>
+      <a href="#contact" data-i18n="nav.contact">聯絡</a>
+    </nav>
+    <div class="actions" aria-label="Display controls">
+      <button class="control-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <button class="control-btn icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
+        <span class="sun"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy" data-animate="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow">虛構人物電子名片</p>
+        <h1 data-i18n="hero.name">李宥萱 Youxuan Li</h1>
+        <p class="hero-kicker" data-i18n="hero.kicker">互動設計師 / 資料敘事創作者 / 城市聲音採集者</p>
+        <p class="hero-intro" data-i18n="hero.intro">把靈感變成畫面，把想法做成作品。這裡是我的個人電子名片。</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#contact" data-i18n="hero.cta">建立聯繫</a>
+          <a class="ghost-link" href="#works" data-i18n="hero.secondary">觀看事蹟</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-animate="visual" aria-label="Animated abstract portrait of Youxuan Li">
+        <canvas id="portraitCanvas" width="840" height="840"></canvas>
+        <div class="glass-panel stat-panel panel-top">
+          <span data-i18n="hero.panelA.label">專長</span>
+          <strong data-i18n="hero.panelA.value">AI 互動原型</strong>
+        </div>
+        <div class="glass-panel stat-panel panel-bottom">
+          <span data-i18n="hero.panelB.label">目前座標</span>
+          <strong data-i18n="hero.panelB.value">台北 / 柏林遠端</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Profile highlights">
+      <div class="ticker-track">
+        <span data-i18n="ticker.one">Creative Technology</span>
+        <span data-i18n="ticker.two">Data Storytelling</span>
+        <span data-i18n="ticker.three">Motion Systems</span>
+        <span data-i18n="ticker.four">Bilingual Strategy</span>
+        <span data-i18n="ticker.five">Human-Centered AI</span>
+        <span data-i18n="ticker.one">Creative Technology</span>
+        <span data-i18n="ticker.two">Data Storytelling</span>
+        <span data-i18n="ticker.three">Motion Systems</span>
+      </div>
+    </section>
+
+    <section class="section split" id="about">
+      <div class="section-copy" data-animate="section">
+        <p class="eyebrow" data-i18n="about.eyebrow">關於我</p>
+        <h2 data-i18n="about.title">在設計、工程與故事之間快速穿梭。</h2>
+      </div>
+      <div class="bio-block" data-animate="section">
+        <p data-i18n="about.body1">宥萱是一位虛構的創意技術工作者，擅長把資料介面、動態視覺與產品策略整合成清楚又有記憶點的體驗。</p>
+        <p data-i18n="about.body2">她喜歡收集城市裡微小的聲音，研究日常工具如何改變人與資訊的關係，也常替新創團隊設計可展示、可測試、可量化的互動原型。</p>
+      </div>
+    </section>
+
+    <section class="section metrics" aria-label="Key numbers">
+      <article class="metric-card" data-animate="card">
+        <span class="metric-number" data-count="42">0</span>
+        <p data-i18n="metrics.one">完成互動原型</p>
+      </article>
+      <article class="metric-card" data-animate="card">
+        <span class="metric-number" data-count="18">0</span>
+        <p data-i18n="metrics.two">跨國品牌工作坊</p>
+      </article>
+      <article class="metric-card" data-animate="card">
+        <span class="metric-number" data-count="7">0</span>
+        <p data-i18n="metrics.three">資料視覺展演</p>
+      </article>
+      <article class="metric-card" data-animate="card">
+        <span class="metric-number" data-count="96">0</span>
+        <p data-i18n="metrics.four">咖啡因轉換率</p>
+      </article>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-heading" data-animate="section">
+        <p class="eyebrow" data-i18n="works.eyebrow">事蹟</p>
+        <h2 data-i18n="works.title">一些聽起來很像真的假成就。</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item" data-animate="timeline">
+          <span class="year">2026</span>
+          <div>
+            <h3 data-i18n="works.item1.title">Nebula Desk 互動工作台</h3>
+            <p data-i18n="works.item1.body">為虛構的研究團隊打造沉浸式資料牆，讓會議紀錄、情緒脈絡與決策節點能同步浮現。</p>
+          </div>
+        </article>
+        <article class="timeline-item" data-animate="timeline">
+          <span class="year">2025</span>
+          <div>
+            <h3 data-i18n="works.item2.title">城市聲音地圖計畫</h3>
+            <p data-i18n="works.item2.body">將 320 段街區聲音轉譯成可瀏覽的動態圖譜，獲得不存在的「未來城市獎」銀獎。</p>
+          </div>
+        </article>
+        <article class="timeline-item" data-animate="timeline">
+          <span class="year">2024</span>
+          <div>
+            <h3 data-i18n="works.item3.title">低光介面研究</h3>
+            <p data-i18n="works.item3.body">提出一套深色模式可讀性準則，協助三個產品團隊降低夜間使用者疲勞感。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section showcase" aria-label="Selected profile cards">
+      <div class="showcase-card wide" data-animate="card">
+        <p class="eyebrow" data-i18n="showcase.one.eyebrow">興趣</p>
+        <h3 data-i18n="showcase.one.title">聲音採集、互動敘事、微型咖啡館研究。</h3>
+        <p data-i18n="showcase.one.body">週末會帶著錄音筆走過城市，把捷運提示音、雨棚回音與店員喊號聲變成下一個作品的節奏素材。</p>
+      </div>
+      <div class="showcase-card" data-animate="card">
+        <p class="eyebrow" data-i18n="showcase.two.eyebrow">工具箱</p>
+        <h3 data-i18n="showcase.two.title">HTML, CSS, JavaScript, TouchDesigner, Figma, Python</h3>
+      </div>
+      <div class="showcase-card dark-pop" data-animate="card">
+        <p class="eyebrow" data-i18n="showcase.three.eyebrow">一句話</p>
+        <h3 data-i18n="showcase.three.title">「好的介面像一束光，照亮問題，不搶走主角。」</h3>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-copy" data-animate="section">
+        <p class="eyebrow" data-i18n="contact.eyebrow">聯絡我</p>
+        <h2 data-i18n="contact.title">一起把抽象想法做成會發光的東西。</h2>
+        <p data-i18n="contact.body">歡迎洽談互動網站、展場資料視覺、品牌原型與 AI 體驗設計。</p>
+      </div>
+      <div class="contact-stack" data-animate="section">
+        <a href="mailto:iris090633421@gmail.com">
+          <span>Email</span>
+          <strong>iris090633421@gmail.com</strong>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+          <span>LinkedIn</span>
+          <strong>/in/youxuan-li-lab</strong>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
+          <span>Instagram</span>
+          <strong>@youxuan.data.glow</strong>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noreferrer">
+          <span>GitHub</span>
+          <strong>github.com/youxuan-lab</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footer.note">虛構人物資料，僅作為個人網站範例。</span>
+    <a href="#home" data-i18n="footer.top">回到頂端</a>
+  </footer>
+</body>
+</html>
